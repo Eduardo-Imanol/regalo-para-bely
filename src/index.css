@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Paleta PROVISIONAL — reemplazar por el hex exacto de los mockups de Eduardo. */
+  --champagne: #f9eedd;
+  --champagne-medio: #f3d9b8;
+  --peach: #efb98a;
+  --peach-claro: #e8c4a8;
+  --lavender: #cbb3d1;
+  --lavender-oscuro: #a98fb8;
+  --rose-gold: #d9a08c;
+  --rose-gold-oscuro: #b76e79;
+  --dorado: #c9a227;
+  --dorado-claro: #e8c87a;
+  --texto: #8a6d3b;
+  --texto-carta: #5c4033;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  color-scheme: light;
+}
+
+html {
+  height: 100%;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  background: var(--champagne);
+}
+
+body {
+  min-height: 100dvh;
+  margin: 0;
+  overflow-x: hidden;
+  color: var(--texto-carta);
+  background:
+    linear-gradient(
+      180deg,
+      var(--champagne) 0%,
+      var(--champagne-medio) 30%,
+      var(--peach) 50%,
+      var(--peach-claro) 64%,
+      var(--lavender) 84%,
+      var(--lavender-oscuro) 100%
+    );
+  background-attachment: fixed;
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  touch-action: manipulation;
+}
+
+#root {
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+  touch-action: manipulation;
+}
+
+.stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  overflow: hidden;
+  padding: 6rem 1.25rem 8rem;
+}
+
+.aurora {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(38% 28% at 22% 18%, rgba(255, 255, 255, 0.55), transparent 70%),
+    radial-gradient(30% 24% at 80% 30%, rgba(217, 160, 140, 0.32), transparent 72%),
+    radial-gradient(46% 34% at 60% 84%, rgba(201, 179, 209, 0.4), transparent 74%),
+    radial-gradient(18% 14% at 72% 62%, rgba(232, 200, 122, 0.4), transparent 70%);
+  animation: drift 11s ease-in-out infinite;
+}
+
+.intro {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 30rem;
+  text-align: center;
+}
+
+.intro__kicker {
+  margin: 0;
+  color: var(--dorado);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.intro__title {
+  margin: 0;
+  color: var(--texto-carta);
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 12vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.intro__prompt {
+  margin: 0;
+  color: var(--rose-gold-oscuro);
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 5vw, 1.5rem);
+  font-style: italic;
+}
+
+.intro__lead {
+  margin: 0;
+  color: var(--texto);
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 4.2vw, 1.18rem);
+  line-height: 1.6;
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora {
+    animation: none;
+  }
+}
