@@ -1,14 +1,15 @@
 import { useCallback, useState, type CSSProperties } from "react";
 
 const PETAL_ANGLES = [0, 60, 120, 180, 240, 300];
-const PLUCKABLE = new Set(PETAL_ANGLES.map((_, index) => index));
+const TOTAL = PETAL_ANGLES.length;
 
 type FlowerFallbackProps = {
   onPluck: () => void;
   onComplete?: () => void;
+  onProgress?: (count: number) => void;
 };
 
-export default function FlowerFallback({ onPluck, onComplete }: FlowerFallbackProps) {
+export default function FlowerFallback({ onPluck, onComplete, onProgress }: FlowerFallbackProps) {
   const [plucked, setPlucked] = useState<number[]>([]);
 
   const handlePluck = useCallback(
@@ -16,14 +17,13 @@ export default function FlowerFallback({ onPluck, onComplete }: FlowerFallbackPr
       setPlucked((prev) => {
         if (prev.includes(index)) return prev;
         const next = [...prev, index];
+        onProgress?.(next.length);
         onPluck();
-        if (Array.from(PLUCKABLE).every((id) => next.includes(id))) {
-          onComplete?.();
-        }
+        if (next.length >= TOTAL) onComplete?.();
         return next;
       });
     },
-    [onComplete, onPluck],
+    [onComplete, onPluck, onProgress],
   );
 
   return (
@@ -33,26 +33,18 @@ export default function FlowerFallback({ onPluck, onComplete }: FlowerFallbackPr
           const style: CSSProperties = {
             transform: `rotate(${angle}deg) translateY(-46px)`,
           };
-          if (PLUCKABLE.has(index)) {
-            const isPlucked = plucked.includes(index);
-            return (
-              <button
-                key={index}
-                type="button"
-                className={`flower-fallback__petal is-pluckable${isPlucked ? " is-plucked" : ""}`}
-                style={style}
-                onClick={() => handlePluck(index)}
-                aria-label="Arrancar pétalo"
-                disabled={isPlucked}
-              />
-            );
-          }
+          const isPlucked = plucked.includes(index);
+          const stage = Math.min(2, Math.floor(plucked.length / 2));
+          const isActive = !isPlucked && Math.floor(index / 2) === stage;
           return (
-            <span
+            <button
               key={index}
-              className="flower-fallback__petal"
+              type="button"
+              className={`flower-fallback__petal is-pluckable${isPlucked ? " is-plucked" : ""}${isActive ? " is-active" : ""}`}
               style={style}
-              aria-hidden="true"
+              onClick={() => isActive && handlePluck(index)}
+              aria-label="Arrancar pétalo"
+              disabled={!isActive}
             />
           );
         })}

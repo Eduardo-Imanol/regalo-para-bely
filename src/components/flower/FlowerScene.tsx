@@ -29,19 +29,20 @@ type Slot = {
   rotation: [number, number, number];
 };
 
-function makeSlot(x: number, y: number, z: number, tilt = 0.38): Slot {
-  const yaw = Math.atan2(x, z);
+const GOLDEN_ANGLES = [18, 78, 138, 198, 258, 318].map((degrees) => (degrees * Math.PI) / 180);
+
+function makeSlot(index: number, y: number, radius: number, tilt: number): Slot {
+  const angle = GOLDEN_ANGLES[index];
   return {
-    position: [x, y, z],
-    // Orientado radialmente: eje Y del pétalo hacia arriba, cara cóncava hacia afuera
-    rotation: [tilt, yaw + Math.PI, 0],
+    position: [Math.sin(angle) * radius, y, Math.cos(angle) * radius],
+    rotation: [tilt, angle + Math.PI, 0],
   };
 }
 
 const PETAL_SLOTS: Slot[][] = [
-  [makeSlot(-0.62, 0.62, 0.72, 0.42), makeSlot(0.62, 0.62, 0.72, 0.42)],
-  [makeSlot(-0.74, 0.56, 0.64, 0.36), makeSlot(0.74, 0.56, 0.64, 0.36)],
-  [makeSlot(-0.86, 0.5, 0.56, 0.3), makeSlot(0.86, 0.5, 0.56, 0.3)],
+  [makeSlot(0, 0.84, 0.38, 0.52), makeSlot(1, 0.84, 0.38, 0.52)],
+  [makeSlot(2, 0.78, 0.34, 0.46), makeSlot(3, 0.78, 0.34, 0.46)],
+  [makeSlot(4, 0.72, 0.3, 0.4), makeSlot(5, 0.72, 0.3, 0.4)],
 ];
 
 function useClonedModel(url: string) {
@@ -144,14 +145,18 @@ type PluckPetalProps = {
   id: number;
   slot: Slot;
   plucked: boolean;
+  active: boolean;
+  visible: boolean;
   onPluck: (id: number) => void;
   onDraggingChange: (dragging: boolean) => void;
 };
 
-function PluckPetal({ id, slot, plucked, onPluck, onDraggingChange }: PluckPetalProps) {
+function PluckPetal({ id, slot, plucked, active, visible, onPluck, onDraggingChange }: PluckPetalProps) {
   const { camera, size } = useThree();
   const pivot = useRef<THREE.Group>(null);
   const inner = useRef<THREE.Group>(null);
+  const halo = useRef<THREE.Mesh>(null);
+  const haloMat = useRef<THREE.MeshBasicMaterial>(null);
   const glowMaterials = useRef<THREE.MeshStandardMaterial[]>([]);
   const [hovered, setHovered] = useState(false);
   const pluckedRef = useRef(plucked);
@@ -159,7 +164,7 @@ function PluckPetal({ id, slot, plucked, onPluck, onDraggingChange }: PluckPetal
 
   const scene = useClonedModel(MODEL_URLS.petal);
 
-  const scale = 0.34;
+  const scale = 0.22;
 
   const center = useMemo(() => {
     scene.updateMatrixWorld(true);
@@ -175,16 +180,22 @@ function PluckPetal({ id, slot, plucked, onPluck, onDraggingChange }: PluckPetal
       const source = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
       source.forEach((material) => {
         const standard = material as THREE.MeshStandardMaterial;
-        standard.emissive.set("#f3d9b8");
-        standard.emissiveIntensity = 0.9;
+        standard.emissive.set("#ffe7c2");
+        standard.emissiveIntensity = 0.45;
         standard.transparent = true;
         standard.depthWrite = false;
-        standard.envMapIntensity = 0.8;
+        standard.envMapIntensity = 0.9;
         list.push(standard);
       });
     });
     glowMaterials.current = list;
   }, [scene]);
+
+  useEffect(() => {
+    if (!pivot.current) return;
+    pivot.current.position.set(...slot.position);
+    pivot.current.visible = visible;
+  }, [slot, visible]);
 
   useFrame((state, delta) => {
     const innerGroup = inner.current;
@@ -196,23 +207,26 @@ function PluckPetal({ id, slot, plucked, onPluck, onDraggingChange }: PluckPetal
         pivot.current.position.lerp(tmpVec.set(0, 0, 1.5), Math.min(1, delta * 4));
       }
       for (const material of glowMaterials.current) {
-        material.emissiveIntensity = THREE.MathUtils.damp(
-          material.emissiveIntensity,
-          0,
-          8,
-          delta,
-        );
+        material.emissiveIntensity = THREE.MathUtils.damp(material.emissiveIntensity, 0, 8, delta);
       }
+      if (haloMat.current) haloMat.current.opacity = THREE.MathUtils.damp(haloMat.current.opacity, 0, 10, delta);
       if (innerGroup.scale.x < 0.02 && pivot.current) pivot.current.visible = false;
       return;
     }
 
-    const pulse = 0.9 + Math.sin(state.clock.elapsedTime * 2.4 + id) * 0.45;
+    const pulse = active ? 1.2 + Math.sin(state.clock.elapsedTime * 3 + id) * 0.55 : 0.2;
     for (const material of glowMaterials.current) {
-      material.emissiveIntensity = hovered ? 1.9 : pulse;
+      material.emissiveIntensity = hovered ? 2.2 : pulse;
+      material.emissive.set(active ? "#ffe7c2" : "#f3d9b8");
     }
-    const breathe = hovered ? 1.06 : 1 + Math.sin(state.clock.elapsedTime * 1.6 + id) * 0.02;
+    const breathe = active ? 1.03 + Math.sin(state.clock.elapsedTime * 2.2 + id) * 0.03 : 1;
     innerGroup.scale.lerp(tmpVec.set(breathe, breathe, breathe), Math.min(1, delta * 8));
+
+    if (halo.current && haloMat.current) {
+      const haloPulse = 1 + Math.sin(state.clock.elapsedTime * 2.6 + id) * 0.08;
+      halo.current.scale.setScalar(active ? haloPulse : 0.001);
+      haloMat.current.opacity = THREE.MathUtils.damp(haloMat.current.opacity, active ? 0.45 : 0, 8, delta);
+    }
   });
 
   const handlePointerDown = (event: ThreeEvent<PointerEvent>) => {
@@ -287,6 +301,17 @@ function PluckPetal({ id, slot, plucked, onPluck, onDraggingChange }: PluckPetal
       onPointerOut={() => setHovered(false)}
     >
       <group ref={inner} rotation={slot.rotation}>
+        <mesh ref={halo} position={[0, 0.04, 0.06]} renderOrder={-1}>
+          <circleGeometry args={[0.32, 40]} />
+          <meshBasicMaterial
+            ref={haloMat}
+            color="#e8c87a"
+            transparent
+            opacity={0}
+            depthWrite={false}
+            blending={THREE.AdditiveBlending}
+          />
+        </mesh>
         <group scale={scale}>
           <group position={[-center.x, -center.y, -center.z]}>
             <primitive object={scene} />
@@ -324,9 +349,11 @@ function LoadingBloom() {
 export default function FlowerScene({
   onPluck,
   onComplete,
+  onProgress,
 }: {
   onPluck: () => void;
   onComplete?: () => void;
+  onProgress?: (count: number) => void;
 }) {
   const [pluckedIds, setPluckedIds] = useState<number[]>([]);
   const pluckedSet = useRef<Set<number>>(new Set());
@@ -336,7 +363,6 @@ export default function FlowerScene({
 
   const count = pluckedIds.length;
   const stage = Math.min(2, Math.floor(count / 2));
-  const pair = [stage * 2, stage * 2 + 1];
 
   const handlePluck = useCallback(
     (id: number) => {
@@ -344,10 +370,11 @@ export default function FlowerScene({
       pluckedSet.current.add(id);
       const next = Array.from(pluckedSet.current);
       setPluckedIds(next);
+      onProgress?.(next.length);
       onPluck();
       if (next.length >= TOTAL_PETALS) onComplete?.();
     },
-    [onComplete, onPluck],
+    [onComplete, onPluck, onProgress],
   );
 
   const setDragging = useCallback((value: boolean) => {
@@ -389,14 +416,19 @@ export default function FlowerScene({
         <FlowerModel url={MODEL_URLS.halfOpen} active={stage === 1} />
         <FlowerModel url={MODEL_URLS.open} active={stage === 2} />
 
-        {pair.map((petalId) => {
-          const slot = PETAL_SLOTS[stage][petalId - stage * 2];
+        {Array.from({ length: TOTAL_PETALS }, (_, petalId) => {
+          const isPlucked = pluckedIds.includes(petalId);
+          const petalStage = Math.min(2, Math.floor(petalId / 2));
+          const inCurrentPair = petalStage === stage;
+          const slot = PETAL_SLOTS[petalStage][petalId % 2];
           return (
             <PluckPetal
               key={petalId}
               id={petalId}
               slot={slot}
-              plucked={pluckedIds.includes(petalId)}
+              plucked={isPlucked}
+              active={inCurrentPair && !isPlucked}
+              visible={inCurrentPair || isPlucked}
               onPluck={handlePluck}
               onDraggingChange={setDragging}
             />

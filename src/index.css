@@ -247,6 +247,23 @@ button {
   pointer-events: none;
 }
 
+.petal-counter {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 3;
+  margin: 0;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  background: rgba(249, 238, 221, 0.72);
+  backdrop-filter: blur(8px);
+  color: #8a6d3b;
+  font: 600 0.9rem/1 "Plus Jakarta Sans", sans-serif;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+}
+
 .flower-stage__placeholder {
   position: relative;
   width: min(58vw, 230px);
@@ -314,12 +331,19 @@ button {
 
 button.flower-fallback__petal.is-pluckable {
   cursor: pointer;
-  animation: petal-pulse 2.4s ease-in-out infinite;
   pointer-events: auto;
+  opacity: 0.72;
+  filter: saturate(0.85);
+}
+
+button.flower-fallback__petal.is-pluckable.is-active {
+  opacity: 1;
+  filter: brightness(1.08) saturate(1);
+  animation: petal-pulse 2s ease-in-out infinite;
 }
 
 button.flower-fallback__petal.is-pluckable:active {
-  filter: brightness(1.18);
+  filter: brightness(1.22);
 }
 
 button.flower-fallback__petal.is-plucked {

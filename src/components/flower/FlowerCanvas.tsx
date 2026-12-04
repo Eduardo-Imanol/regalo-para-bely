@@ -6,9 +6,10 @@ import FlowerScene from "./FlowerScene";
 type FlowerCanvasProps = {
   onPluck: () => void;
   onComplete?: () => void;
+  onProgress?: (count: number) => void;
 };
 
-export default function FlowerCanvas({ onPluck, onComplete }: FlowerCanvasProps) {
+export default function FlowerCanvas({ onPluck, onComplete, onProgress }: FlowerCanvasProps) {
   const canRender3D = useCanRender3D();
 
   if (!canRender3D) return <FlowerFallback onPluck={onPluck} />;
@@ -25,7 +26,7 @@ export default function FlowerCanvas({ onPluck, onComplete }: FlowerCanvasProps)
         }}
         camera={{ position: [0, 0, 3.95], fov: 40 }}
       >
-        <FlowerScene onPluck={onPluck} onComplete={onComplete} />
+        <FlowerScene onPluck={onPluck} onComplete={onComplete} onProgress={onProgress} />
       </Canvas>
     </div>
   );

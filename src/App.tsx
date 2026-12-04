@@ -29,6 +29,7 @@ export default function App() {
   const [galleryVisible, setGalleryVisible] = useState(false);
   const [parchmentVisible, setParchmentVisible] = useState(false);
   const [photos] = useState(() => shuffle(giftData.assets.photos));
+  const [petalCount, setPetalCount] = useState(0);
   const { start } = useMusicActions();
   const pluckIndexRef = useRef(0);
   const revealTimerRef = useRef<number | null>(null);
@@ -106,7 +107,16 @@ export default function App() {
         <section className="flower-stage" aria-label="Flor de cristal">
           <div className="flower-stage__glow" aria-hidden="true" />
           {opened && (
-            <FlowerCanvas onPluck={handlePluck} onComplete={handleComplete} />
+            <p className="petal-counter" aria-live="polite">
+              {petalCount}/6
+            </p>
+          )}
+          {opened && (
+            <FlowerCanvas
+              onPluck={handlePluck}
+              onComplete={handleComplete}
+              onProgress={setPetalCount}
+            />
           )}
           {opened && (
             <PhotoGallery photos={photos} visible={galleryVisible} />
