@@ -1,0 +1,45 @@
+{
+  "skills": {
+    "framer-motion": {
+      "commit": "7682ca77710e0971eab4e0ae5dddfa281aea0ba5",
+      "computedHash": "24cc5ebf515e343fb88c5d537292837122ea4a4eeb13a40d30b9bfaf73a819e7",
+      "installMode": "copy",
+      "skillPath": "framer-motion/SKILL.md",
+      "source": "Mindrally/skills",
+      "sourceType": "github"
+    },
+    "threejs-gltf-loading": {
+      "commit": "93d39af1870675611f2542b4aa417cd42b2314a0",
+      "computedHash": "69f3baaec416969cf9b955ae7804b84e079a82c941c9bcb52cf235581e31bab6",
+      "installMode": "copy",
+      "skillPath": "skills/web-engines/threejs-gltf-loading/SKILL.md",
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github"
+    },
+    "threejs-materials-lighting": {
+      "commit": "93d39af1870675611f2542b4aa417cd42b2314a0",
+      "computedHash": "c9e551ce59c90c4a788c5d848151f28539342b1e4df35e0921c2641dd6088221",
+      "installMode": "copy",
+      "skillPath": "skills/web-engines/threejs-materials-lighting/SKILL.md",
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github"
+    },
+    "threejs-scene-setup": {
+      "commit": "93d39af1870675611f2542b4aa417cd42b2314a0",
+      "computedHash": "c7b3fa13b7ee1f4af3ebabe2e26104be24af993edd68d90bcb8d3b2d39875267",
+      "installMode": "copy",
+      "skillPath": "skills/web-engines/threejs-scene-setup/SKILL.md",
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github"
+    },
+    "webapp-testing": {
+      "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
+      "computedHash": "48cd9a742a59250edec6db89cf081ef5465f365e2133f6d6c5e29c380b754b7d",
+      "installMode": "copy",
+      "skillPath": "skills/webapp-testing/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

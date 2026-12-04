@@ -28,7 +28,7 @@ Tarjeta interactiva de cumpleaños: **una sola pantalla con scroll** y una flor 
 
 ## Skills obligatorias
 
-Se cargan antes de escribir código de cada bloque. Si dos reglas chocan, prevalece la más restrictiva. OpenCode las carga automáticamente desde `.opencode/skills/` y `~/workspace/custom-skills/`.
+Se cargan antes de escribir código de cada bloque. Si dos reglas chocan, prevalece la más restrictiva. OpenCode las carga automáticamente desde `.opencode/skills/`, `.agents/skills/` y `~/workspace/custom-skills/`.
 
 ### Skills locales (ya instaladas en `.opencode/skills/`)
 
@@ -43,14 +43,14 @@ Se cargan antes de escribir código de cada bloque. Si dos reglas chocan, preval
 ### Skills externas requeridas (OpenCode Skills)
 
 - `threejs` — instalada (nº 287, MIT, three r186). Escenas, GLB, Draco, KTX2, color, R3F. https://opencodeskills.dev/skills/framework/threejs/
-- `threejs-gltf-loading` — GLTFLoader, DRACO/Meshopt/KTX2, AnimationMixer, cross-fade entre modelos. *(pendiente de fuente/instalación)*
-- `threejs-scene-setup` — renderer, cámara, loop, resize. *(pendiente de fuente/instalación)*
-- `threejs-materials-lighting` — materiales PBR, luces suaves, sin brillo fuerte en el centro. *(pendiente de fuente/instalación)*
-- `webapp-testing` — probar en teléfono real, sin micrófono, sin fallos de carga. *(pendiente de fuente/instalación)*
-- `framer-motion` — animaciones de interfaz (foto en grande, pergamino, flash). *(pendiente de fuente/instalación)*
-- `impeccable` — pbakaus/impeccable; ya disponible localmente.
+- `threejs-gltf-loading` — instalada (`gamedev-skills/awesome-gamedev-agent-skills`). GLTFLoader, DRACO/Meshopt/KTX2, AnimationMixer, cross-fade.
+- `threejs-scene-setup` — instalada (`gamedev-skills/awesome-gamedev-agent-skills`). renderer, cámara, loop, resize, OrbitControls.
+- `threejs-materials-lighting` — instalada (`gamedev-skills/awesome-gamedev-agent-skills`). materiales PBR, luces suaves, sin brillo fuerte en el centro.
+- `webapp-testing` — instalada (`anthropics/skills`). Playwright para probar la web local.
+- `framer-motion` — instalada (`Mindrally/skills`). animaciones de interfaz (foto en grande, pergamino, flash).
+- `impeccable` — pbakaus/impeccable; local en `.opencode/skills/`.
 
-> Hoy `opencodeskills.dev` solo publica `framework/threejs` de esta lista; `threejs-gltf-loading`, `threejs-scene-setup`, `threejs-materials-lighting`, `webapp-testing` y `framer-motion` no están disponibles ahí (probable bundle Pro). No inventarlas: pedirlas a Eduardo o instalarlas cuando exista la fuente.
+> Las 5 instaladas con `npx skills add` viven en `.agents/skills/`; `threejs` e `impeccable` en `.opencode/skills/`. OpenCode detecta ambos. Verificar con `npx skills list` y `opencode debug skill`.
 
 ### Skills propias de Eduardo (leer antes de escribir prompts)
 

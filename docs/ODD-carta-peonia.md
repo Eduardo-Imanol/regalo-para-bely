@@ -137,7 +137,7 @@ Tu mamá
 
 ## Skills
 
-Se cargan antes de escribir código de cada bloque. OpenCode las carga automáticamente desde `.opencode/skills/` y `~/workspace/custom-skills/`.
+Se cargan antes de escribir código de cada bloque. OpenCode las carga automáticamente desde `.opencode/skills/`, `.agents/skills/` y `~/workspace/custom-skills/`.
 
 ### Locales (instaladas en `.opencode/skills/`)
 
@@ -154,14 +154,14 @@ Se cargan antes de escribir código de cada bloque. OpenCode las carga automáti
 ### Externas requeridas (OpenCode Skills)
 
 - `threejs` — instalada (nº 287, MIT, three r186). Escenas, GLB, Draco, KTX2, color, R3F. https://opencodeskills.dev/skills/framework/threejs/
-- `threejs-gltf-loading` — GLTFLoader, DRACO/Meshopt/KTX2, AnimationMixer, cross-fade entre modelos. *(pendiente de fuente/instalación)*
-- `threejs-scene-setup` — renderer, cámara, loop, resize. *(pendiente de fuente/instalación)*
-- `threejs-materials-lighting` — materiales PBR, luces suaves, sin brillo fuerte en el centro. *(pendiente de fuente/instalación)*
-- `webapp-testing` — probar en teléfono real, sin micrófono, sin fallos de carga. *(pendiente de fuente/instalación)*
-- `framer-motion` — animaciones de interfaz (foto en grande, pergamino, flash). *(pendiente de fuente/instalación)*
-- `impeccable` — pbakaus/impeccable; ya disponible localmente.
+- `threejs-gltf-loading` — instalada (`gamedev-skills/awesome-gamedev-agent-skills`). GLTFLoader, DRACO/Meshopt/KTX2, AnimationMixer, cross-fade.
+- `threejs-scene-setup` — instalada (`gamedev-skills/awesome-gamedev-agent-skills`). renderer, cámara, loop, resize, OrbitControls.
+- `threejs-materials-lighting` — instalada (`gamedev-skills/awesome-gamedev-agent-skills`). materiales PBR, luces suaves, sin brillo fuerte en el centro.
+- `webapp-testing` — instalada (`anthropics/skills`). Playwright para probar la web local.
+- `framer-motion` — instalada (`Mindrally/skills`). animaciones de interfaz (foto en grande, pergamino, flash).
+- `impeccable` — pbakaus/impeccable; local en `.opencode/skills/`.
 
-> `opencodeskills.dev` hoy solo publica `framework/threejs`; las demás no están ahí (probable bundle Pro). No inventarlas: pedirlas a Eduardo o instalarlas cuando exista la fuente.
+> Las 5 de skills.sh viven en `.agents/skills/`; `threejs` e `impeccable` en `.opencode/skills/`. Verificar con `npx skills list` y `opencode debug skill`.
 
 ### Propias de Eduardo (leer antes de escribir prompts)
 
@@ -193,30 +193,32 @@ Viven en `~/workspace/custom-skills/` (registradas en `opencode.json` → `skill
 ### Fase inicial — configuración (ahora)
 
 - [x] Crear configuración de OpenCode (`opencode.json`, `AGENTS.md`, este ODD, `run.md`).
-- [x] Instalar skills obligatorias en `.opencode/skills/` + skill externa `threejs` (nº 287).
+- [x] Instalar skills externas vía skills.sh: `threejs-*` (gamedev), `webapp-testing` (anthropics), `framer-motion` (Mindrally) en `.agents/skills/`.
+- [x] Instalar skills locales + `threejs` (nº 287) + `impeccable` en `.opencode/skills/`.
 - [x] Registrar `~/workspace/custom-skills` en `opencode.json` (pendiente de que Eduardo las agregue).
-- [x] Alinear `three` a r186 y dejar `@react-three/postprocessing` fuera de `package.json`.
+- [x] Deps `three` r186, `@react-three/fiber`, `@react-three/drei`, `framer-motion`; sin `@react-three/postprocessing`.
+- [x] Scaffold en blanco, solo fondo rosa acuarela, corriendo en local (`npm run dev`, 5173).
 - [x] Dejar la carta exacta en `carta-beli-final.txt`.
 - [x] Esqueleto React + Vite + TS + Tailwind + R3F instalado y compilando (`npm run typecheck`, `npm run build`).
 - [x] Variables CSS de paleta provisional en `src/index.css` (marcadas como pendientes de hex exacto).
-- [ ] Fondo animado: gradiente acuarela + bokeh + partículas con `pointer-events: none` (mobile-first).
+- [x] Fondo animado: gradiente acuarela + bokeh + partículas doradas + estelas de luz con `pointer-events: none` (mobile-first, 360–430px, `100dvh`).
 - [x] Estructura de `src/config/giftData.ts` con frases, apertura y placeholders de fotos/IDs/modelos.
-- [ ] Escena base de la flor (placeholder geométrico) girando lento, centrada, sin brillo fuerte en el centro.
-- [ ] Flash inicial + transición.
-- [ ] Textos de apertura: "Arranca los pétalos" + primera frase.
-- [ ] Lógica de grupos 2-2-2 y cambio de Modelo 1 → 2 → 3 con cámara acercándose.
-- [ ] Interacción pétalo (brilla + arrastre) vs. giro de la flor (OrbitControls), sin conflicto.
-- [ ] Transformación pétalo → foto + frase; foto se aparta y se oculta.
-- [ ] Vista final de las 6 fotos alrededor de la flor (tocar flor / tocar foto).
-- [ ] Pergamino con la carta final a los 5 s del último pétalo (scroll).
-- [ ] Sistema de música YouTube (lista de 3, barra fija) duplicado de `capsula-del-tiempo`, sin IDs inventados.
+- [x] Escena base de la flor girando lento, centrada, sin brillo fuerte en el centro (GLB de ejemplo).
+- [x] Flash inicial + transición (<1s, no bloquea); música arranca en el primer toque (YouTube IFrame API, sin ID aún = no bloquea).
+- [x] Textos de apertura: "Arranca los pétalos" + primera frase (serif, dorado, legibles en móvil).
+- [x] Lógica de grupos 2-2-2 y cambio de Modelo 1 → 2 → 3 con fundido ~150 ms y cámara acercándose.
+- [x] Interacción pétalo (brilla + arrastre) vs. giro de la flor (OrbitControls), sin conflicto.
+- [x] Transformación pétalo → foto + frase; foto se aparta y se oculta.
+- [x] Vista final de las 6 fotos alrededor de la flor (tocar flor / tocar foto).
+- [x] Pergamino con la carta final a los 5 s del último pétalo (scroll).
+- [x] Sistema de música YouTube (lista de 3, barra fija) duplicado de `capsula-del-tiempo`, sin IDs inventados.
 - [ ] Fallback WebGL (SVG/CSS) verificado.
 - [ ] Revisión visual a 360 px sin scroll horizontal + `npm run build` limpio.
 
 ### Fase final — integración (después)
 
-- [ ] Integrar los 4 modelos GLB entregados por Eduardo (< 5 MB c/u), precargados y alineados.
-- [ ] Integrar las 6 fotos entregadas por Eduardo (orden aleatorio).
+- [x] Integrar los 4 modelos GLB (ejemplo, pendiente reemplazar por los optimizados < 5 MB c/u), precargados y alineados.
+- [x] Integrar las 6 fotos (orden aleatorio) con su frase según el orden 1-6-5-2-4-3.
 - [ ] Definir e integrar los IDs de YouTube de las 3 canciones.
 - [ ] Confirmar hex exacto de la paleta desde los mockups y reemplazar los provisionales.
 - [ ] QA final en móvil real (Safari iOS y Chrome Android) + build de producción.
@@ -226,7 +228,7 @@ Viven en `~/workspace/custom-skills/` (registradas en `opencode.json` → `skill
 1. Hex exacto de los mockups (aún no disponibles en `~/workspace/imagine_media/`).
 2. IDs de YouTube de las 3 canciones (los define Eduardo).
 3. Las 6 fotos y los 4 GLB (los entrega Eduardo al final).
-4. Skills externas `threejs-gltf-loading`, `threejs-scene-setup`, `threejs-materials-lighting`, `webapp-testing`, `framer-motion`: aún sin fuente publicada; pedirlas a Eduardo.
+4. Skills externas ya instaladas vía skills.sh (ver sección Skills); `threejs` desde opencodeskills.dev.
 5. `~/workspace/custom-skills/` no existe en esta máquina; se cargará sola cuando Eduardo la agregue.
 
 ---

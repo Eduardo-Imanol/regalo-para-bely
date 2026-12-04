@@ -22,6 +22,10 @@ export type GiftData = {
   phrases: PetalPhrase[];
   music: {
     tracks: MusicTrack[];
+    playLabel: string;
+    pauseLabel: string;
+    muteLabel: string;
+    unmuteLabel: string;
   };
   assets: {
     models: {
@@ -32,7 +36,11 @@ export type GiftData = {
     };
     photos: string[];
   };
-  letterSource: string;
+  letter: {
+    paragraphs: string[];
+    signoff: string;
+    signature: string;
+  };
 };
 
 export const giftData: GiftData = {
@@ -79,21 +87,43 @@ export const giftData: GiftData = {
   ],
   music: {
     tracks: [
-      { title: "Las Mañanitas", artist: "", youtubeVideoId: "" },
+      { title: "Las Mañanitas", artist: "Canción de cumpleaños", youtubeVideoId: "" },
       { title: "No crezcas más", artist: "Tercer Cielo", youtubeVideoId: "" },
       { title: "Gracias a ti", artist: "", youtubeVideoId: "" },
     ],
+    playLabel: "Reproducir música",
+    pauseLabel: "Pausar música",
+    muteLabel: "Silenciar música",
+    unmuteLabel: "Activar sonido",
   },
   assets: {
     models: {
-      closed: "",
-      halfOpen: "",
-      open: "",
-      petal: "",
+      closed: "/models/flower-closed.glb",
+      halfOpen: "/models/flower-half.glb",
+      open: "/models/flower-open.glb",
+      petal: "/models/petal.glb",
     },
-    photos: [],
+    photos: [
+      "/photos/photo-1.jpg",
+      "/photos/photo-2.jpg",
+      "/photos/photo-3.jpg",
+      "/photos/photo-4.jpg",
+      "/photos/photo-5.jpg",
+      "/photos/photo-6.jpg",
+    ],
   },
-  letterSource: "carta-beli-final.txt",
+  letter: {
+    paragraphs: [
+      "Mi querida hija,",
+      "Hoy, en el día de tu cumpleaños, me detengo un momento a mirar atrás y a agradecerle a la vida por el regalo más hermoso que me ha dado: tú.",
+      "Desde el momento en que llegaste, llenaste mis días de una luz y una alegría que no conocía. Verte crecer, descubrir el mundo con esa mirada única, tropezarte, levantarte y convertirte en la gran persona que eres hoy, ha sido el mayor orgullo de mi vida.",
+      "Quiero que sepas que, sin importar cuántos años cumplas o los caminos que decidas tomar, siempre estaré aquí. Seré tu refugio cuando lo necesites, tu porrista más fiel en tus triunfos y la primera en abrazarte si el camino se pone difícil.",
+      "Te deseo un año lleno de sueños cumplidos, de risas sinceras, de valentía para alcanzar lo que deseas y de mucha paz en tu corazón. Que nunca se apague esa chispa tan hermosa que te hace ser tú misma.",
+      "¡Feliz cumpleaños, amor de mi vida! Te amo con todo mi corazón.",
+    ],
+    signoff: "Con todo mi amor,",
+    signature: "Tu mamá",
+  },
 };
 
 export default giftData;
