@@ -18,7 +18,7 @@ useGLTF.preload(MODEL_URLS.petal, ENABLE_DRACO, ENABLE_MESHOPT);
 const TOTAL_PETALS = 6;
 const FLOWER_Y = -0.66;
 const CAMERA_STAGE_Z = [3.95, 3.65, 3.4];
-const PLUCK_WORLD = 0.34;
+const PLUCK_PX = 100;
 const FADE_LAMBDA = 24;
 
 const ZERO_SCALE = new THREE.Vector3(0.001, 0.001, 0.001);
@@ -29,19 +29,19 @@ type Slot = {
   rotation: [number, number, number];
 };
 
+function makeSlot(x: number, y: number, z: number, tilt = 0.38): Slot {
+  const yaw = Math.atan2(x, z);
+  return {
+    position: [x, y, z],
+    // Orientado radialmente: eje Y del pétalo hacia arriba, cara cóncava hacia afuera
+    rotation: [tilt, yaw + Math.PI, 0],
+  };
+}
+
 const PETAL_SLOTS: Slot[][] = [
-  [
-    { position: [-0.66, 0.58, 0.72], rotation: [0.12, -0.22, 0.5] },
-    { position: [0.66, 0.58, 0.72], rotation: [0.12, 0.22, -0.5] },
-  ],
-  [
-    { position: [-0.78, 0.52, 0.64], rotation: [0.1, -0.26, 0.42] },
-    { position: [0.78, 0.52, 0.64], rotation: [0.1, 0.26, -0.42] },
-  ],
-  [
-    { position: [-0.9, 0.46, 0.56], rotation: [0.08, -0.3, 0.34] },
-    { position: [0.9, 0.46, 0.56], rotation: [0.08, 0.3, -0.34] },
-  ],
+  [makeSlot(-0.62, 0.62, 0.72, 0.42), makeSlot(0.62, 0.62, 0.72, 0.42)],
+  [makeSlot(-0.74, 0.56, 0.64, 0.36), makeSlot(0.74, 0.56, 0.64, 0.36)],
+  [makeSlot(-0.86, 0.5, 0.56, 0.3), makeSlot(0.86, 0.5, 0.56, 0.3)],
 ];
 
 function useClonedModel(url: string) {
@@ -231,6 +231,7 @@ function PluckPetal({ id, slot, plucked, onPluck, onDraggingChange }: PluckPetal
       (2 * Math.tan((fov * Math.PI) / 360) * distance) / Math.max(1, size.height);
 
     let finished = false;
+    let dragPx = 0;
 
     const detach = () => {
       window.removeEventListener("pointermove", onMove);
@@ -256,6 +257,7 @@ function PluckPetal({ id, slot, plucked, onPluck, onDraggingChange }: PluckPetal
       camera.updateMatrixWorld();
       const dx = moveEvent.clientX - startX;
       const dy = moveEvent.clientY - startY;
+      dragPx = Math.hypot(dx, dy);
       const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
       const up = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
       const offset = right
@@ -266,10 +268,10 @@ function PluckPetal({ id, slot, plucked, onPluck, onDraggingChange }: PluckPetal
         startPosition.y + offset.y,
         startPosition.z + offset.z,
       );
-      if (Math.hypot(offset.x, offset.y) >= PLUCK_WORLD) finish(true);
+      if (dragPx >= PLUCK_PX) finish(true);
     };
 
-    const onUp = () => finish(false);
+    const onUp = () => finish(dragPx >= PLUCK_PX);
 
     window.addEventListener("pointermove", onMove, { passive: false });
     window.addEventListener("pointerup", onUp);
